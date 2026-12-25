@@ -114,7 +114,7 @@ steps:
 - uses: actions/github-script@v7
   if: github.event_name == 'pull_request'
   env:
-    PLAN: "terraform\n${{ steps.plan.outputs.stdout }}"
+    PLAN: "terraform\n${{ steps.plan.outputs.stdout }}\n${{ steps.plan.outputs.stderr }}"
   with:
     github-token: ${{ secrets.GITHUB_TOKEN }}
     script: |
@@ -182,7 +182,7 @@ steps:
 - uses: actions/github-script@v7
   if: github.event_name == 'pull_request'
   env:
-    PLAN: "terraform\n${{ steps.plan.outputs.stdout }}"
+    PLAN: "terraform\n${{ steps.plan.outputs.stdout }}\n${{ steps.plan.outputs.stderr }}"
   with:
     github-token: ${{ secrets.GITHUB_TOKEN }}
     script: |
